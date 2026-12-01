@@ -1,23 +1,22 @@
+"""
+Django settings for MissingPerson project.
+"""
+
 from pathlib import Path
 import os
 import environ
 
-# Build paths inside the project
+# Project base directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Initialize environment variables
-env = environ.Env(
-    DEBUG=(bool, False)
-)
-
-# Load .env from the project root
-env.read_env(BASE_DIR / ".env")
+# Environment configuration
+env = environ.Env()
+environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
 
 # Security settings
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env.bool("DEBUG", default=True)
-
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = []
 
 
 # Application definition
